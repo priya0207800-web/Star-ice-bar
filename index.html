@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Ice Bar — Menu</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #FFFDF9; color: #4A2C2A; margin: 0; padding: 20px; }
+    .card { max-width: 420px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 6px 24px rgba(74,44,42,.08); }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    .sub { color: #7a5c58; margin: 0 0 18px; font-size: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0e6e2; }
+    .qty { display: flex; align-items: center; gap: 10px; }
+    button { width: 34px; height: 34px; border: none; border-radius: 8px; background: #E85D75; color: #fff; font-size: 18px; cursor: pointer; }
+    .total { margin-top: 18px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Star Ice Bar</h1>
+    <p class="sub">Fresh scoops • Tap + / - to calculate bill</p>
+    <div id="menu"></div>
+    <div class="total"><span>Total</span><span id="total">₹0</span></div>
+  </div>
+  <script>
+    const items = [
+      { name: 'Chocolate', price: 40, qty: 0 },
+      { name: 'Vanilla', price: 50, qty: 0 },
+      { name: 'Strawberry', price: 55, qty: 0 },
+    ];
+    const menuEl = document.getElementById('menu');
+    const totalEl = document.getElementById('total');
+    function render() {
+      menuEl.innerHTML = '';
+      let sum = 0;
+      items.forEach((it, i) => {
+        sum += it.price * it.qty;
+        const div = document.createElement('div');
+        div.className = 'row';
+        div.innerHTML = `<div><strong>${it.name}</strong><br><small>₹${it.price}</small></div>
+          <div class="qty"><button onclick="chg(${i},-1)">-</button><span>${it.qty}</span><button onclick="chg(${i},1)">+</button></div>`;
+        menuEl.appendChild(div);
+      });
+      totalEl.textContent = '₹' + sum;
+    }
+    window.chg = (i, d) => { items[i].qty = Math.max(0, items[i].qty + d); render(); };
+    render();
+  </script>
+</body>
+</html>
